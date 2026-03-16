@@ -41,6 +41,10 @@ const startButton = document.querySelector("#start-button");
 const resultText = document.querySelector("#result-text");
 const languageToggle = document.querySelector("#language-toggle");
 let levelValue = document.querySelector("#level-value");
+const star1 = document.querySelector("#star-1");
+const star2 = document.querySelector("#star-2");
+const star3 = document.querySelector("#star-3");
+const star4 = document.querySelector("#star-4");
 
 function t(en, it) {
   if (interfaceLanguage === "en") {
@@ -55,6 +59,25 @@ function updateInterface() {
   siteTitle.innerText = t("FRUIT", "FRUTTA");
   if (!started) {
     promptWord.innerText = t("PRESS START", "PREMI START");
+  }
+}
+function updateStars(totalItems) {
+  const progress = level / totalItems;
+
+  if (progress >= 0.25) {
+    star1.classList.add("filled");
+  }
+
+  if (progress >= 0.5) {
+    star2.classList.add("filled");
+  }
+
+  if (progress >= 0.75) {
+    star3.classList.add("filled");
+  }
+
+  if (level === totalItems) {
+    star4.classList.add("filled");
   }
 }
 languageToggle.addEventListener("click", function () {
@@ -144,7 +167,9 @@ for (let i = 0; i < buttons.length; i++) {
         setTimeout(function () {
           clickedButton.classList.remove("correct");
         }, 800);
-        if (level === gameFruit.length - 1) {
+        level++;
+        updateStars(gameFruit.length);
+        if (level === gameFruit.length) {
           promptWord.innerText = t("Great job, you won!", "Bravo, hai vinto!");
           confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
           confetti({ particleCount: 120, spread: 70, origin: { x: 0.2 } });
@@ -155,7 +180,7 @@ for (let i = 0; i < buttons.length; i++) {
           }, 3000);
           return;
         }
-        level++;
+
         setTimeout(function () {
           resultText.innerText = "";
           nextRound();
@@ -187,4 +212,8 @@ function startOver() {
   gameFruit = [];
   updateInterface();
   resultText.innerText = "";
+  star1.classList.remove("filled");
+  star2.classList.remove("filled");
+  star3.classList.remove("filled");
+  star4.classList.remove("filled");
 }
