@@ -20,7 +20,13 @@
 * {
   box-sizing: border-box;
 }
-
+.game-icon img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
 html,
 body {
   height: 100%;
